@@ -1,4 +1,8 @@
-export type Book = {
+export type Concert = {
   id: string
-  title: string
+  artist: string
+  date: string
+  venue: string
+  description: string
+  imageUrl?: string
 }
