@@ -1,10 +1,9 @@
-import { Request, Response } from 'express'
-
-import { getAllBooks } from '../services/book.service'
+import { Request, Response } from 'express';
+import { getAllConcerts } from '../services/concert.service';
 
 export const all = async (req: Request, res: Response) => {
   try {
-    const result = await getAllBooks()
+    const result = await getAllConcerts()
     return res.status(200).send(result)
   } catch (error) {
     console.log(error)

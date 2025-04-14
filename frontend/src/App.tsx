@@ -2,12 +2,30 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import List from './components/List'
 import type { Concert } from './types'
-import { concerts as initialConcerts } from './data/concerts'
 
 function App() {
-  const [concerts, setConcerts] = useState<Concert[]>(initialConcerts)
-  const [loading, setLoading] = useState(false)
+  const [concerts, setConcerts] = useState<Concert[]>([])
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const fetchConcerts = async () => {
+      try {
+        const response = await fetch('/concerts')
+        if (!response.ok) {
+          throw new Error('Error al cargar los recitales')
+        }
+        const data = await response.json()
+        setConcerts(data)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Error desconocido')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchConcerts()
+  }, [])
 
   const handleAddConcert = (newConcert: Omit<Concert, 'id'>) => {
     const concertWithId: Concert = {
