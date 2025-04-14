@@ -1,23 +1,37 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ConcertCalendar from './Calendar'
 import type { Concert } from '../types'
+import { getAllConcerts, addConcert } from '../services/concertService'
 
 interface ListProps {
   concerts: Concert[]
 }
 
-export default function List({ concerts }: ListProps) {
+export default function List({ concerts: initialConcerts }: ListProps) {
   const navigate = useNavigate()
   const [showCalendar, setShowCalendar] = useState(false)
-  const [concertsList, setConcertsList] = useState<Concert[]>(concerts)
+  const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
 
-  const handleAddConcert = (newConcert: Omit<Concert, 'id'>) => {
-    const concertWithId: Concert = {
-      ...newConcert,
-      id: (concertsList.length + 1).toString()
+  useEffect(() => {
+    const fetchConcerts = async () => {
+      try {
+        const concerts = await getAllConcerts()
+        setConcertsList(concerts)
+      } catch (error) {
+        console.error('Error fetching concerts:', error)
+      }
     }
-    setConcertsList([...concertsList, concertWithId])
+    fetchConcerts()
+  }, [])
+
+  const handleAddConcert = async (newConcert: Omit<Concert, 'id'>) => {
+    try {
+      const addedConcert = await addConcert(newConcert)
+      setConcertsList([...concertsList, addedConcert])
+    } catch (error) {
+      console.error('Error adding concert:', error)
+    }
   }
 
   return (
