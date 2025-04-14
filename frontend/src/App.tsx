@@ -13,11 +13,16 @@ function App() {
       try {
         const response = await fetch('/concerts')
         if (!response.ok) {
-          throw new Error('Error al cargar los recitales')
+          throw new Error(`HTTP error! status: ${response.status}`)
+        }
+        const contentType = response.headers.get('content-type')
+        if (!contentType || !contentType.includes('application/json')) {
+          throw new Error('La respuesta no es JSON')
         }
         const data = await response.json()
         setConcerts(data)
       } catch (err) {
+        console.error('Error fetching concerts:', err)
         setError(err instanceof Error ? err.message : 'Error desconocido')
       } finally {
         setLoading(false)
