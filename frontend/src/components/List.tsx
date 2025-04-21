@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import ConcertCalendar from './Calendar'
-import type { Concert } from '../types'
+import ConcertModal from './ConcertModal'
+import ConcertCard from './ConcertCard'
+import type { Concert } from '../types/concert'
 import { getAllConcerts, addConcert } from '../services/concertService'
 
 interface ListProps {
@@ -9,9 +10,10 @@ interface ListProps {
 }
 
 export default function List({ concerts: initialConcerts }: ListProps) {
-  const navigate = useNavigate()
   const [showCalendar, setShowCalendar] = useState(false)
   const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
+  const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   useEffect(() => {
     const fetchConcerts = async () => {
@@ -32,6 +34,11 @@ export default function List({ concerts: initialConcerts }: ListProps) {
     } catch (error) {
       console.error('Error adding concert:', error)
     }
+  }
+
+  const handleConcertClick = (concert: Concert) => {
+    setSelectedConcert(concert)
+    setIsModalOpen(true)
   }
 
   return (
@@ -56,38 +63,19 @@ export default function List({ concerts: initialConcerts }: ListProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {concertsList.map((concert) => (
-          <div
+          <ConcertCard
             key={concert.id}
-            className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
-            onClick={() => navigate(`/concert/${concert.id}`)}
-          >
-            <img
-              src={concert.imageUrl}
-              alt={concert.artist}
-              className="w-full h-48 object-cover"
-            />
-            <div className="p-4">
-              <h2 className="text-xl font-semibold mb-2">{concert.artist}</h2>
-              <p className="text-gray-600 mb-2">{concert.venue}</p>
-              <p className="text-sm text-gray-500">{concert.date}</p>
-            </div>
-          </div>
+            concert={concert}
+            onClick={() => handleConcertClick(concert)}
+          />
         ))}
       </div>
+
+      <ConcertModal
+        concert={selectedConcert}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </div>
   )
-}
-
-function formatDate(dateString: string): string {
-  // Convert the date string to a Date object
-  const date = new Date(dateString)
-  
-  // Format the date in the required format: MM/DD/YYYY HH:mm
-  const month = (date.getMonth() + 1).toString().padStart(2, '0')
-  const day = date.getDate().toString().padStart(2, '0')
-  const year = date.getFullYear()
-  const hours = date.getHours().toString().padStart(2, '0')
-  const minutes = date.getMinutes().toString().padStart(2, '0')
-  
-  return `${month}/${day}/${year} ${hours}:${minutes}`
 }

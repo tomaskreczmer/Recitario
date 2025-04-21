@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import List from './components/List'
-import type { Concert } from './types'
+import type { Concert } from './types/concert'
 
 function App() {
   const [concerts, setConcerts] = useState<Concert[]>([])
@@ -31,14 +31,6 @@ function App() {
 
     fetchConcerts()
   }, [])
-
-  const handleAddConcert = (newConcert: Omit<Concert, 'id'>) => {
-    const concertWithId: Concert = {
-      ...newConcert,
-      id: (concerts.length + 1).toString()
-    }
-    setConcerts([...concerts, concertWithId])
-  }
 
   if (loading) {
     return (

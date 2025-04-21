@@ -1,4 +1,4 @@
-import type { Concert } from '../types'
+import type { Concert } from '../types/concert'
 
 const API_URL = 'http://localhost:4000'
 
