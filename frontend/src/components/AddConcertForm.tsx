@@ -1,19 +1,36 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { Concert } from '../types/concert'
 
 interface AddConcertFormProps {
   initialDate: string
   onSubmit: (concert: Omit<Concert, 'id'>) => void
   onCancel: () => void
+  isEditing?: boolean
+  initialValues?: {
+    artist: string
+    description: string
+    imageUrl: string
+  }
 }
 
-export default function AddConcertForm({ initialDate, onSubmit, onCancel }: AddConcertFormProps) {
+export default function AddConcertForm({ initialDate, onSubmit, onCancel, isEditing = false, initialValues }: AddConcertFormProps) {
   const [newConcert, setNewConcert] = useState<Omit<Concert, 'id'>>({
-    artist: '',
+    artist: initialValues?.artist || '',
     date: initialDate,
-    description: '',
-    imageUrl: ''
+    description: initialValues?.description || '',
+    imageUrl: initialValues?.imageUrl || ''
   })
+
+  useEffect(() => {
+    if (initialValues) {
+      setNewConcert({
+        artist: initialValues.artist,
+        date: initialDate,
+        description: initialValues.description,
+        imageUrl: initialValues.imageUrl
+      })
+    }
+  }, [initialValues, initialDate])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -40,10 +57,11 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel }: AddC
           Fecha
         </label>
         <input
-          type="text"
-          value={initialDate}
-          readOnly
-          className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50"
+          type="date"
+          value={newConcert.date}
+          onChange={(e) => setNewConcert({ ...newConcert, date: e.target.value })}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md"
+          readOnly={!isEditing}
         />
       </div>
 
@@ -84,7 +102,7 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel }: AddC
           className="px-4 py-2 text-white bg-blue-500 rounded-md hover:bg-blue-600"
           disabled={!newConcert.artist}
         >
-          Agregar
+          {initialValues ? 'Guardar Cambios' : 'Agregar'}
         </button>
       </div>
     </form>

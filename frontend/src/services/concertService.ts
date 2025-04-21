@@ -1,16 +1,16 @@
 import type { Concert } from '../types/concert'
 
-const API_URL = 'http://localhost:4000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000'
 
-export const getAllConcerts = async (): Promise<Concert[]> => {
+export async function getAllConcerts(): Promise<Concert[]> {
   const response = await fetch(`${API_URL}/concerts`)
   if (!response.ok) {
-    throw new Error('Failed to fetch concerts')
+    throw new Error('Error al obtener los conciertos')
   }
   return response.json()
 }
 
-export const addConcert = async (concert: Omit<Concert, 'id'>): Promise<Concert> => {
+export async function addConcert(concert: Omit<Concert, 'id'>): Promise<Concert> {
   const response = await fetch(`${API_URL}/concerts`, {
     method: 'POST',
     headers: {
@@ -19,7 +19,30 @@ export const addConcert = async (concert: Omit<Concert, 'id'>): Promise<Concert>
     body: JSON.stringify(concert),
   })
   if (!response.ok) {
-    throw new Error('Failed to add concert')
+    throw new Error('Error al agregar el concierto')
+  }
+  return response.json()
+}
+
+export async function deleteConcert(id: string): Promise<void> {
+  const response = await fetch(`${API_URL}/concerts/${id}`, {
+    method: 'DELETE',
+  })
+  if (!response.ok) {
+    throw new Error('Error al eliminar el concierto')
+  }
+}
+
+export async function editConcert(id: string, concert: Omit<Concert, 'id'>): Promise<Concert> {
+  const response = await fetch(`${API_URL}/concerts/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(concert),
+  })
+  if (!response.ok) {
+    throw new Error('Error al editar el concierto')
   }
   return response.json()
 } 

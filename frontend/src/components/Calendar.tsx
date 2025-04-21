@@ -5,14 +5,17 @@ import AddConcertForm from './AddConcertForm'
 import ConcertList from './ConcertList'
 import ConcertModal from './ConcertModal'
 import { formatDate, parseDate, isSameDate } from '../utils/dateUtils'
+import { deleteConcert } from '../services/concertService'
 import 'react-calendar/dist/Calendar.css'
 
 interface ConcertCalendarProps {
   concerts: Concert[]
   onAddConcert: (newConcert: Omit<Concert, 'id'>) => void
+  onDeleteConcert: (id: string) => void
+  setConcerts: React.Dispatch<React.SetStateAction<Concert[]>>
 }
 
-export default function ConcertCalendar({ concerts, onAddConcert }: ConcertCalendarProps) {
+export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcert, setConcerts }: ConcertCalendarProps) {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [showForm, setShowForm] = useState(false)
@@ -33,6 +36,16 @@ export default function ConcertCalendar({ concerts, onAddConcert }: ConcertCalen
   const handleCancel = () => {
     setShowForm(false)
     setSelectedDate(null)
+  }
+
+  const handleDeleteConcert = async (id: string) => {
+    try {
+      await deleteConcert(id)
+      onDeleteConcert(id)
+    } catch (error) {
+      console.error('Error deleting concert:', error)
+      throw error // Propagar el error para que el toast no se muestre
+    }
   }
 
   const filteredConcerts = selectedDate
@@ -71,7 +84,17 @@ export default function ConcertCalendar({ concerts, onAddConcert }: ConcertCalen
               <h3 className="text-lg font-semibold mb-2">
                 Conciertos para {formatDate(selectedDate)}
               </h3>
-              <ConcertList concerts={filteredConcerts} onConcertClick={setSelectedConcert} />
+              <ConcertList 
+                concerts={filteredConcerts} 
+                onConcertClick={setSelectedConcert}
+                onDeleteConcert={handleDeleteConcert}
+                onEditConcert={(updatedConcert) => {
+                  const updatedConcerts = concerts.map(concert => 
+                    concert.id === updatedConcert.id ? updatedConcert : concert
+                  )
+                  setConcerts(updatedConcerts)
+                }}
+              />
               <button
                 onClick={() => setShowForm(true)}
                 className="mt-4 w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors"

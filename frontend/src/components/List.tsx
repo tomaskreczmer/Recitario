@@ -36,6 +36,10 @@ export default function List({ concerts: initialConcerts }: ListProps) {
     }
   }
 
+  const handleDeleteConcert = (id: string) => {
+    setConcertsList(concertsList.filter(concert => concert.id !== id))
+  }
+
   const handleConcertClick = (concert: Concert) => {
     setSelectedConcert(concert)
     setIsModalOpen(true)
@@ -57,7 +61,12 @@ export default function List({ concerts: initialConcerts }: ListProps) {
 
       {showCalendar && (
         <div className="mb-8">
-          <ConcertCalendar concerts={concertsList} onAddConcert={handleAddConcert} />
+          <ConcertCalendar 
+            concerts={concertsList} 
+            onAddConcert={handleAddConcert}
+            onDeleteConcert={handleDeleteConcert}
+            setConcerts={setConcertsList}
+          />
         </div>
       )}
 
