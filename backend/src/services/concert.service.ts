@@ -1,8 +1,26 @@
 import { concerts } from '../data/concerts'
+import type { Concert } from '../types'
 
-export const getAllConcerts = async () => {
-  // simulate a delay
-  const data = await new Promise(resolve => setTimeout(() => resolve(concerts), 500))
+export const getAllConcerts = () => {
+  return concerts
+}
 
-  return data
+export const addConcert = (newConcert: Omit<Concert, 'id'>): Concert => {
+  const concert = { ...newConcert, id: (concerts.length + 1).toString() }
+  concerts.push(concert)
+  return concert
+}
+
+export const deleteConcert = (id: string): boolean => {
+  const index = concerts.findIndex(c => c.id === id)
+  if (index === -1) return false
+  concerts.splice(index, 1)
+  return true
+}
+
+export const updateConcert = (id: string, updatedConcert: Partial<Concert>): Concert | null => {
+  const index = concerts.findIndex(c => c.id === id)
+  if (index === -1) return null
+  concerts[index] = { ...concerts[index], ...updatedConcert }
+  return concerts[index]
 }

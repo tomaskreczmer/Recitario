@@ -18,15 +18,13 @@ interface ArtistInfo {
 }
 
 const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert }) => {
-  if (!concert) return null
-
   const [artistInfo, setArtistInfo] = useState<ArtistInfo | null>(null)
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
+    if (!isOpen || !concert) return // Asegúrate de que `concert` no sea null antes de continuar
+
     const fetchArtistInfo = async () => {
-      if (!isOpen) return
-      
       setLoading(true)
       try {
         const info = await searchArtist(concert.artist)
@@ -46,7 +44,9 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
     }
 
     fetchArtistInfo()
-  }, [isOpen, concert.artist])
+  }, [isOpen, concert])
+
+  if (!concert) return null // Evita renderizar el modal si `concert` es null
 
   return (
     <Modal 
@@ -98,4 +98,4 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
   )
 }
 
-export default ConcertModal 
+export default ConcertModal

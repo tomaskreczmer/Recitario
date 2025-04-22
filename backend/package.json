@@ -4,8 +4,8 @@
   "description": "Backend for the concert calendar application",
   "main": "src/index.ts",
   "scripts": {
-    "start": "ts-node src/index.ts",
-    "dev": "nodemon --watch src --exec ts-node src/index.ts"
+    "start": "ts-node server.ts",
+    "dev": "nodemon --watch src --exec ts-node server.ts"
   },
   "keywords": [],
   "author": "",

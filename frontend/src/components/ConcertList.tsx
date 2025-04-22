@@ -32,8 +32,8 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
     try {
       await onDeleteConcert(concertToDelete.id)
-      setConcertToDelete(null)
-      setToastType('delete')
+      setToastType('delete') // Actualiza el estado del Toast
+      setConcertToDelete(null) // Limpia el estado del concierto a eliminar
     } catch (error) {
       console.error('Error deleting concert:', error)
     }
@@ -64,9 +64,9 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
     <div className="relative">
       {toastType && (
         <Toast 
-          type={toastType}
+          type={toastType!} // Asegúrate de que `toastType` no sea null al renderizar
           onClose={() => setToastType(null)}
-          show={!!toastType}
+          show={!!toastType} // Renderiza el Toast mientras `toastType` tenga un valor
         />
       )}
 
@@ -195,4 +195,4 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
       )}
     </div>
   )
-} 
+}
