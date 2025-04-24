@@ -1,23 +1,24 @@
 import { useEffect } from 'react'
 
 interface ToastProps {
+  message: string
   type: 'delete' | 'edit'
   onClose: () => void
   show: boolean
 }
 
-export default function Toast({ type, onClose, show }: ToastProps) {
+export default function Toast({ message, type, onClose, show }: ToastProps) {
   useEffect(() => {
     if (show) {
       const timer = setTimeout(() => {
         onClose()
-      }, 3000) // Asegúrate de que el tiempo sea suficiente para que el Toast sea visible
+      }, 3000)
 
       return () => clearTimeout(timer)
     }
   }, [show, onClose])
 
-  if (!show) return null // Asegúrate de que el Toast no se renderice si `show` es falso
+  if (!show) return null
 
   return (
     <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 animate-fade-in">
@@ -33,11 +34,7 @@ export default function Toast({ type, onClose, show }: ToastProps) {
             clipRule="evenodd"
           />
         </svg>
-        <span>
-          {type === 'delete'
-            ? 'Concierto eliminado exitosamente'
-            : 'Concierto modificado exitosamente'}
-        </span>
+        <span>{message}</span>
       </div>
     </div>
   )

@@ -13,9 +13,10 @@ interface ConcertCalendarProps {
   onAddConcert: (newConcert: Omit<Concert, 'id'>) => void
   onDeleteConcert: (id: string) => void
   setConcerts: React.Dispatch<React.SetStateAction<Concert[]>>
+  onEditConcert: (id: string, updatedConcert: Omit<Concert, 'id'>) => void // Agrega esta prop
 }
 
-export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcert, setConcerts }: ConcertCalendarProps) {
+export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcert, setConcerts, onEditConcert }: ConcertCalendarProps) {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [showForm, setShowForm] = useState(false)
@@ -88,12 +89,7 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
                 concerts={filteredConcerts} 
                 onConcertClick={setSelectedConcert}
                 onDeleteConcert={handleDeleteConcert}
-                onEditConcert={(updatedConcert) => {
-                  const updatedConcerts = concerts.map(concert => 
-                    concert.id === updatedConcert.id ? updatedConcert : concert
-                  )
-                  setConcerts(updatedConcerts)
-                }}
+                onEditConcert={onEditConcert} // Pasa la función de edición
               />
               <button
                 onClick={() => setShowForm(true)}
@@ -123,4 +119,4 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
       )}
     </div>
   )
-} 
+}

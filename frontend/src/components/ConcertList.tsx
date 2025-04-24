@@ -15,7 +15,7 @@ interface ConcertListProps {
 export default function ConcertList({ concerts, onConcertClick, onDeleteConcert, onEditConcert }: ConcertListProps) {
   const [concertToDelete, setConcertToDelete] = useState<Concert | null>(null)
   const [concertToEdit, setConcertToEdit] = useState<Concert | null>(null)
-  const [toastType, setToastType] = useState<'delete' | 'edit' | null>(null)
+  const [toast, setToast] = useState<{ message: string; type: 'delete' | 'edit' } | null>(null)
 
   const handleDeleteClick = (e: React.MouseEvent, concert: Concert) => {
     e.stopPropagation()
@@ -32,8 +32,8 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
     try {
       await onDeleteConcert(concertToDelete.id)
-      setToastType('delete') // Actualiza el estado del Toast
-      setConcertToDelete(null) // Limpia el estado del concierto a eliminar
+      setToast({ message: `Concierto "${concertToDelete.artist}" eliminado exitosamente`, type: 'delete' })
+      setConcertToDelete(null)
     } catch (error) {
       console.error('Error deleting concert:', error)
     }
@@ -45,8 +45,8 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
     try {
       const updatedConcert = await editConcert(concertToEdit.id, editedConcert)
       onEditConcert(updatedConcert)
+      setToast({ message: `Concierto "${concertToEdit.artist}" modificado exitosamente`, type: 'edit' })
       setConcertToEdit(null)
-      setToastType('edit')
     } catch (error) {
       console.error('Error editing concert:', error)
     }
@@ -62,11 +62,12 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
   return (
     <div className="relative">
-      {toastType && (
-        <Toast 
-          type={toastType!} // Asegúrate de que `toastType` no sea null al renderizar
-          onClose={() => setToastType(null)}
-          show={!!toastType} // Renderiza el Toast mientras `toastType` tenga un valor
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+          show={!!toast}
         />
       )}
 

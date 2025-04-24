@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react'
 import ConcertCalendar from './Calendar'
 import ConcertModal from './ConcertModal'
 import ConcertCard from './ConcertCard'
+import Toast from './Toast'
 import type { Concert } from '../types/concert'
-import { getAllConcerts, addConcert } from '../services/concertService'
+import { getAllConcerts, addConcert, editConcert } from '../services/concertService'
 
 interface ListProps {
   concerts: Concert[]
@@ -14,6 +15,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
   const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [toast, setToast] = useState<{ message: string; type: 'delete' | 'edit' } | null>(null)
 
   useEffect(() => {
     const fetchConcerts = async () => {
@@ -31,13 +33,27 @@ export default function List({ concerts: initialConcerts }: ListProps) {
     try {
       const addedConcert = await addConcert(newConcert)
       setConcertsList([...concertsList, addedConcert])
+      setToast({ message: 'Concierto agregado exitosamente', type: 'edit' })
     } catch (error) {
       console.error('Error adding concert:', error)
     }
   }
 
+  const handleEditConcert = async (id: string, updatedConcert: Omit<Concert, 'id'>) => {
+    try {
+      const editedConcert = await editConcert(id, updatedConcert)
+      setConcertsList(concertsList.map(concert => 
+        concert.id === id ? editedConcert : concert
+      ))
+      setToast({ message: `Concierto "${editedConcert.artist}" modificado exitosamente`, type: 'edit' })
+    } catch (error) {
+      console.error('Error editing concert:', error)
+    }
+  }
+
   const handleDeleteConcert = (id: string) => {
     setConcertsList(concertsList.filter(concert => concert.id !== id))
+    setToast({ message: 'Concierto eliminado exitosamente', type: 'delete' })
   }
 
   const handleConcertClick = (concert: Concert) => {
@@ -47,6 +63,15 @@ export default function List({ concerts: initialConcerts }: ListProps) {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+          show={!!toast}
+        />
+      )}
+
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Conciertos</h1>
         <div className="space-x-4">
@@ -61,17 +86,18 @@ export default function List({ concerts: initialConcerts }: ListProps) {
 
       {showCalendar && (
         <div className="mb-8">
-          <ConcertCalendar 
-            concerts={concertsList} 
+          <ConcertCalendar
+            concerts={concertsList}
             onAddConcert={handleAddConcert}
             onDeleteConcert={handleDeleteConcert}
             setConcerts={setConcertsList}
+            onEditConcert={handleEditConcert}
           />
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {concertsList.map((concert) => (
+        {concertsList.map(concert => (
           <ConcertCard
             key={concert.id}
             concert={concert}
