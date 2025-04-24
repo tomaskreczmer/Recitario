@@ -16,7 +16,7 @@ interface ConcertCalendarProps {
   onEditConcert: (id: string, updatedConcert: Omit<Concert, 'id'>) => void
 }
 
-export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcert, setConcerts, onEditConcert }: ConcertCalendarProps) {
+export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcert, onEditConcert }: ConcertCalendarProps) {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [showForm, setShowForm] = useState(false)
@@ -73,7 +73,6 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
     <div className="max-w-4xl mx-auto p-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-white p-4 rounded-lg shadow">
-          <h2 className="text-xl font-bold mb-4">Calendario</h2>
           <Calendar
             onChange={handleDateSelect}
             value={selectedDate}
@@ -89,6 +88,7 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
               <h3 className="text-lg font-semibold mb-2">
                 Conciertos para {formatDate(selectedDate)}
               </h3>
+              <div className="space-y-4">
               <ConcertList
                 concerts={filteredConcerts}
                 onConcertClick={setSelectedConcert}
@@ -97,10 +97,11 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
               />
               <button
                 onClick={() => setShowForm(true)}
-                className="mt-4 w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors"
+                className="bg-green-200 text-green-800 px-4 py-2 rounded-full shadow-md hover:bg-green-300 transition-all transform hover:scale-105"
               >
                 Agregar Concierto
               </button>
+              </div>
             </div>
           )}
 
@@ -113,7 +114,6 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
           )}
         </div>
       </div>
-
       {selectedConcert && (
         <ConcertModal
           concert={selectedConcert}

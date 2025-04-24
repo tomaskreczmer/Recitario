@@ -3,7 +3,6 @@ import type { Concert } from '../types/concert'
 import Modal from './Modal'
 import AddConcertForm from './AddConcertForm'
 import { editConcert } from '../services/concertService'
-import Toast from './Toast'
 
 interface ConcertListProps {
   concerts: Concert[]
@@ -15,7 +14,6 @@ interface ConcertListProps {
 export default function ConcertList({ concerts, onConcertClick, onDeleteConcert, onEditConcert }: ConcertListProps) {
   const [concertToDelete, setConcertToDelete] = useState<Concert | null>(null)
   const [concertToEdit, setConcertToEdit] = useState<Concert | null>(null)
-  const [toast, setToast] = useState<{ message: string; type: 'delete' | 'edit' } | null>(null)
 
   const handleDeleteClick = (e: React.MouseEvent, concert: Concert) => {
     e.stopPropagation()
@@ -32,7 +30,6 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
     try {
       await onDeleteConcert(concertToDelete.id)
-      setToast({ message: `Concierto "${concertToDelete.artist}" eliminado exitosamente`, type: 'delete' })
       setConcertToDelete(null)
     } catch (error) {
       console.error('Error deleting concert:', error)
@@ -44,8 +41,7 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
     try {
       const updatedConcert = await editConcert(concertToEdit.id, editedConcert)
-      onEditConcert(updatedConcert)
-      setToast({ message: `Concierto "${concertToEdit.artist}" modificado exitosamente`, type: 'edit' })
+      onEditConcert(updatedConcert) // Delegamos el manejo del toast al componente principal
       setConcertToEdit(null)
     } catch (error) {
       console.error('Error editing concert:', error)
@@ -62,16 +58,7 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
   return (
     <div className="relative">
-      {toast && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onClose={() => setToast(null)}
-          show={!!toast}
-        />
-      )}
-
-      <div className="space-y-4">
+     <div className="space-y-4">
         {concerts.map((concert) => (
           <div
             key={concert.id}

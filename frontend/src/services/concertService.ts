@@ -47,10 +47,3 @@ export async function editConcert(id: string, concert: Omit<Concert, 'id'>): Pro
   return response.json()
 }
 
-export async function getConcertById(id: string): Promise<Concert> {
-  const response = await fetch(`${API_URL}/concerts/${id}`)
-  if (!response.ok) {
-    throw new Error('Error al obtener el concierto')
-  }
-  return response.json()
-}

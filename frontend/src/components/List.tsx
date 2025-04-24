@@ -4,13 +4,14 @@ import ConcertModal from './ConcertModal'
 import ConcertCard from './ConcertCard'
 import Toast from './Toast'
 import type { Concert } from '../types/concert'
-import { getAllConcerts, addConcert, editConcert, getConcertById } from '../services/concertService'
+import { getAllConcerts, addConcert, editConcert } from '../services/concertService'
 
 interface ListProps {
   concerts: Concert[]
 }
 
 export default function List({ concerts: initialConcerts }: ListProps) {
+  const NUMBER_CARDS = 6 
   const [showCalendar, setShowCalendar] = useState(false)
   const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
@@ -61,6 +62,13 @@ export default function List({ concerts: initialConcerts }: ListProps) {
     setIsModalOpen(true)
   }
 
+  const getUpcomingConcerts = (concerts: Concert[]) => {
+    return concerts
+      .filter(concert => new Date(concert.date) >= new Date()) // Filtra conciertos futuros
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Ordena por fecha ascendente
+      .slice(0, NUMBER_CARDS) 
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       {toast && (
@@ -77,7 +85,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
         <div className="space-x-4">
           <button
             onClick={() => setShowCalendar(!showCalendar)}
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors"
+            className="bg-green-200 text-green-800 px-4 py-2 rounded-full shadow-md hover:bg-green-300 transition-all transform hover:scale-105"
           >
             {showCalendar ? 'Ocultar Calendario' : 'Mostrar Calendario'}
           </button>
@@ -97,7 +105,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {concertsList.map(concert => (
+        {getUpcomingConcerts(concertsList).map(concert => (
           <ConcertCard
             key={concert.id}
             concert={concert}
