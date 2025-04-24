@@ -4,7 +4,7 @@ import ConcertModal from './ConcertModal'
 import ConcertCard from './ConcertCard'
 import Toast from './Toast'
 import type { Concert } from '../types/concert'
-import { getAllConcerts, addConcert, editConcert } from '../services/concertService'
+import { getAllConcerts, addConcert, editConcert, getConcertById } from '../services/concertService'
 
 interface ListProps {
   concerts: Concert[]
@@ -42,7 +42,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
   const handleEditConcert = async (id: string, updatedConcert: Omit<Concert, 'id'>) => {
     try {
       const editedConcert = await editConcert(id, updatedConcert)
-      setConcertsList(concertsList.map(concert => 
+      setConcertsList(concertsList.map(concert =>
         concert.id === id ? editedConcert : concert
       ))
       setToast({ message: `Concierto "${editedConcert.artist}" modificado exitosamente`, type: 'edit' })

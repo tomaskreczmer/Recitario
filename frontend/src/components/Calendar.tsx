@@ -13,7 +13,7 @@ interface ConcertCalendarProps {
   onAddConcert: (newConcert: Omit<Concert, 'id'>) => void
   onDeleteConcert: (id: string) => void
   setConcerts: React.Dispatch<React.SetStateAction<Concert[]>>
-  onEditConcert: (id: string, updatedConcert: Omit<Concert, 'id'>) => void // Agrega esta prop
+  onEditConcert: (id: string, updatedConcert: Omit<Concert, 'id'>) => void
 }
 
 export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcert, setConcerts, onEditConcert }: ConcertCalendarProps) {
@@ -45,12 +45,16 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
       onDeleteConcert(id)
     } catch (error) {
       console.error('Error deleting concert:', error)
-      throw error // Propagar el error para que el toast no se muestre
     }
   }
 
+  const handleEditConcert = (concert: Concert) => {
+    const { id, ...updatedConcert } = concert
+    onEditConcert(id, updatedConcert)
+  }
+
   const filteredConcerts = selectedDate
-    ? concerts.filter((concert) => {
+    ? concerts.filter(concert => {
         const concertDate = parseDate(concert.date)
         return isSameDate(concertDate, selectedDate)
       })
@@ -85,11 +89,11 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
               <h3 className="text-lg font-semibold mb-2">
                 Conciertos para {formatDate(selectedDate)}
               </h3>
-              <ConcertList 
-                concerts={filteredConcerts} 
+              <ConcertList
+                concerts={filteredConcerts}
                 onConcertClick={setSelectedConcert}
                 onDeleteConcert={handleDeleteConcert}
-                onEditConcert={onEditConcert} // Pasa la función de edición
+                onEditConcert={handleEditConcert}
               />
               <button
                 onClick={() => setShowForm(true)}
