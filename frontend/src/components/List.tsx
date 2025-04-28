@@ -3,6 +3,7 @@ import ConcertCalendar from './Calendar'
 import ConcertModal from './ConcertModal'
 import ConcertCard from './ConcertCard'
 import Toast from './Toast'
+import NavMenu from './NavMenu'
 import type { Concert } from '../types/concert'
 import { getAllConcerts, addConcert, editConcert } from '../services/concertService'
 
@@ -13,10 +14,13 @@ interface ListProps {
 export default function List({ concerts: initialConcerts }: ListProps) {
   const NUMBER_CARDS = 6 
   const [showCalendar, setShowCalendar] = useState(false)
+  const [showAllConcerts, setShowAllConcerts] = useState(false)
   const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [toast, setToast] = useState<{ message: string; type: 'delete' | 'edit' } | null>(null)
+  const [showBackButton, setShowBackButton] = useState(false)
+  const [currentSection, setCurrentSection] = useState<'upcoming' | 'all' | 'calendar' | 'contact'>('upcoming')
 
   useEffect(() => {
     const fetchConcerts = async () => {
@@ -64,9 +68,16 @@ export default function List({ concerts: initialConcerts }: ListProps) {
 
   const getUpcomingConcerts = (concerts: Concert[]) => {
     return concerts
-      .filter(concert => new Date(concert.date) >= new Date()) // Filtra conciertos futuros
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Ordena por fecha ascendente
-      .slice(0, NUMBER_CARDS) 
+      .filter(concert => new Date(concert.date) >= new Date())
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .slice(0, showAllConcerts ? undefined : NUMBER_CARDS)
+  }
+
+  const handleBack = () => {
+    setShowCalendar(false)
+    setShowAllConcerts(false)
+    setShowBackButton(false)
+    setCurrentSection('upcoming')
   }
 
   return (
@@ -80,19 +91,31 @@ export default function List({ concerts: initialConcerts }: ListProps) {
         />
       )}
 
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Conciertos</h1>
-        <div className="space-x-4">
-          <button
-            onClick={() => setShowCalendar(!showCalendar)}
-            className="bg-green-200 text-green-800 px-4 py-2 rounded-full shadow-md hover:bg-green-300 transition-all transform hover:scale-105"
-          >
-            {showCalendar ? 'Ocultar Calendario' : 'Mostrar Calendario'}
-          </button>
-        </div>
-      </div>
+      <NavMenu
+        onShowAll={() => {
+          setShowAllConcerts(true)
+          setShowCalendar(false)
+          setShowBackButton(true)
+          setCurrentSection('all')
+        }}
+        onShowCalendar={() => {
+          setShowCalendar(true)
+          setShowAllConcerts(false)
+          setShowBackButton(true)
+          setCurrentSection('calendar')
+        }}
+        onShowUpcoming={() => {
+          setShowAllConcerts(false)
+          setShowCalendar(false)
+          setShowBackButton(false)
+          setCurrentSection('upcoming')
+        }}
+        onBack={handleBack}
+        showBackButton={showBackButton}
+        currentSection={currentSection}
+      />
 
-      {showCalendar && (
+      {showCalendar ? (
         <div className="mb-8">
           <ConcertCalendar
             concerts={concertsList}
@@ -102,17 +125,17 @@ export default function List({ concerts: initialConcerts }: ListProps) {
             onEditConcert={handleEditConcert}
           />
         </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {getUpcomingConcerts(concertsList).map(concert => (
+            <ConcertCard
+              key={concert.id}
+              concert={concert}
+              onClick={() => handleConcertClick(concert)}
+            />
+          ))}
+        </div>
       )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {getUpcomingConcerts(concertsList).map(concert => (
-          <ConcertCard
-            key={concert.id}
-            concert={concert}
-            onClick={() => handleConcertClick(concert)}
-          />
-        ))}
-      </div>
 
       <ConcertModal
         concert={selectedConcert}

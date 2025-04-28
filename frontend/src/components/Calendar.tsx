@@ -97,7 +97,7 @@ export default function ConcertCalendar({ concerts, onAddConcert, onDeleteConcer
               />
               <button
                 onClick={() => setShowForm(true)}
-                className="bg-green-200 text-green-800 px-4 py-2 rounded-full shadow-md hover:bg-green-300 transition-all transform hover:scale-105"
+                className="px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-r from-[#de639a] to-[#f7717d] text-white font-medium"
               >
                 Agregar Concierto
               </button>

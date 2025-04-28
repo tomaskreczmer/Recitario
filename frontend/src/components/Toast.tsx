@@ -7,7 +7,7 @@ interface ToastProps {
   show: boolean
 }
 
-export default function Toast({ message, type, onClose, show }: ToastProps) {
+export default function Toast({ message, onClose, show }: ToastProps) {
   useEffect(() => {
     if (show) {
       const timer = setTimeout(() => {
@@ -21,12 +21,8 @@ export default function Toast({ message, type, onClose, show }: ToastProps) {
   if (!show) return null
 
   return (
-    <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 animate-fade-in">
-      <div
-        className={`${
-          type === 'delete' ? 'bg-red-500' : 'bg-green-500'
-        } text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2`}
-      >
+    <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[100] animate-fade-in">
+      <div className="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2">
         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
           <path
             fillRule="evenodd"

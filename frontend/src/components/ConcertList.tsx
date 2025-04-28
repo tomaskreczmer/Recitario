@@ -145,13 +145,13 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
             <div className="flex justify-end space-x-4">
               <button
                 onClick={() => setConcertToDelete(null)}
-                className="px-4 py-2 text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
+                className="px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-r from-[#f7717d] to-[#de639a] text-white font-medium"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 text-white bg-red-500 rounded-md hover:bg-red-600"
+                className="px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-r from-[#f7b2b7] to-[#f7717d] text-[#7f2982] font-medium"
               >
                 Eliminar
               </button>

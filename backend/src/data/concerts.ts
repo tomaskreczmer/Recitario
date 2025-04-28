@@ -41,4 +41,22 @@ export const concerts: Concert[] = [
     description: 'The Weeknd llega con su gira "After Hours til Dawn" presentando sus éxitos más recientes.',
     imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
   }
+  ,
+  {
+    id: '6',
+    artist: 'The Weeknd',
+    date: '2025-10-30',
+    venue: 'Estadio River Plate',
+    description: 'The Weeknd llega con su gira "After Hours til Dawn" presentando sus éxitos más recientes.',
+    imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
+  }
+  ,
+  {
+    id: '7',
+    artist: 'The Weeknd',
+    date: '2025-09-20',
+    venue: 'Estadio River Plate',
+    description: 'The Weeknd llega con su gira "After Hours til Dawn" presentando sus éxitos más recientes.',
+    imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
+  }
 ] 
