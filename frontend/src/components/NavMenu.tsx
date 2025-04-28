@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { submitContactForm } from '../services/contactService'
 
 interface HeaderProps {
@@ -18,6 +19,7 @@ interface ContactFormData {
 }
 
 export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onBack, showBackButton, currentSection }: HeaderProps) {
+  const navigate = useNavigate()
   const [showContactForm, setShowContactForm] = useState(false)
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
@@ -51,13 +53,23 @@ export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onBa
   const activeButtonClasses = "bg-gradient-to-r from-[#f7b2b7] to-[#f7717d] text-[#7f2982]"
   const inactiveButtonClasses = "bg-gradient-to-r from-[#de639a] to-[#f7717d] text-white"
 
+  const handleTitleClick = () => {
+    onShowUpcoming()
+    setShowContactForm(false)
+  }
+
   return (
     <header className="fixed top-0 left-0 right-0 bg-[#7f2982] shadow-lg z-50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
           <div className="flex items-center">
             <img src="/logo/logo.png" alt="Logo" className="h-20 w-auto" />
-            <h1 className="ml-4 text-4xl font-bold text-[#f7b2b7]">RECITARIO</h1>
+            <h1 
+              onClick={handleTitleClick}
+              className="ml-4 text-4xl font-bold text-[#f7b2b7] cursor-pointer hover:text-[#f7717d] transition-colors"
+            >
+              RECITARIO
+            </h1>
           </div>
           <div className="flex items-center space-x-4">
             {showBackButton && (

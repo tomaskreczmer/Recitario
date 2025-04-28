@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import List from './components/List'
+import CountrySelection from './components/CountrySelection'
 import type { Concert } from './types/concert'
 
 function App() {
@@ -52,10 +53,9 @@ function App() {
     <Router>
       <div className="min-h-screen bg-gray-100">
         <Routes>
-          <Route 
-            path="/" 
-            element={<List concerts={concerts} />} 
-          />
+          <Route path="/" element={<CountrySelection />} />
+          <Route path="/home" element={<List concerts={concerts} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
     </Router>
