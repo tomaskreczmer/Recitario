@@ -19,8 +19,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [toast, setToast] = useState<{ message: string; type: 'delete' | 'edit' } | null>(null)
-  const [showBackButton, setShowBackButton] = useState(false)
-  const [currentSection, setCurrentSection] = useState<'upcoming' | 'all' | 'calendar' | 'contact'>('upcoming')
+  const [currentSection, setCurrentSection] = useState<'upcoming' | 'all' | 'calendar' | 'about'>('upcoming')
 
   useEffect(() => {
     const fetchConcerts = async () => {
@@ -73,13 +72,6 @@ export default function List({ concerts: initialConcerts }: ListProps) {
       .slice(0, showAllConcerts ? undefined : NUMBER_CARDS)
   }
 
-  const handleBack = () => {
-    setShowCalendar(false)
-    setShowAllConcerts(false)
-    setShowBackButton(false)
-    setCurrentSection('upcoming')
-  }
-
   return (
     <div className="container mx-auto px-4 py-8">
       {toast && (
@@ -95,27 +87,34 @@ export default function List({ concerts: initialConcerts }: ListProps) {
         onShowAll={() => {
           setShowAllConcerts(true)
           setShowCalendar(false)
-          setShowBackButton(true)
           setCurrentSection('all')
         }}
         onShowCalendar={() => {
           setShowCalendar(true)
           setShowAllConcerts(false)
-          setShowBackButton(true)
           setCurrentSection('calendar')
         }}
         onShowUpcoming={() => {
           setShowAllConcerts(false)
           setShowCalendar(false)
-          setShowBackButton(false)
           setCurrentSection('upcoming')
         }}
-        onBack={handleBack}
-        showBackButton={showBackButton}
+        onShowAbout={() => {
+          setShowAllConcerts(false)
+          setShowCalendar(false)
+          setCurrentSection('about')
+        }}
         currentSection={currentSection}
       />
 
-      {showCalendar ? (
+      {currentSection === 'about' ? (
+        <div className="text-center text-gray-700">
+          <h2 className="text-2xl font-bold mb-4">Acerca de</h2>
+          <p className="text-lg">
+            Bienvenido a RECITARIO, tu calendario de conciertos favorito. Aquí puedes encontrar información sobre los próximos eventos musicales y agregar nuevos.
+          </p>
+        </div>
+      ) : currentSection === 'calendar' ? (
         <div className="mb-8">
           <ConcertCalendar
             concerts={concertsList}

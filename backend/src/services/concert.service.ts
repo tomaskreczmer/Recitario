@@ -6,7 +6,13 @@ export const getAllConcerts = () => {
 }
 
 export const addConcert = (newConcert: Omit<Concert, 'id'>): Concert => {
-  const concert = { ...newConcert, id: (concerts.length + 1).toString() }
+  const concert: Concert = {
+    id: (concerts.length + 1).toString(),
+    artist: newConcert.artist,
+    date: newConcert.date,
+    description: newConcert.description || '',
+    imageUrl: newConcert.imageUrl || ''
+  }
   concerts.push(concert)
   return concert
 }

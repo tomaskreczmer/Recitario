@@ -1,8 +1,7 @@
 export type Concert = {
-  id: string
-  artist: string
-  date: string
-  venue: string
-  description: string
-  imageUrl?: string
-} 
+  id: string;
+  artist: string;
+  date: string;
+  description?: string;
+  imageUrl?: string;
+}
