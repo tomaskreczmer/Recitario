@@ -44,6 +44,7 @@ export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onSh
           <button
             onClick={toggleMenu}
             className="md:hidden text-[#f7b2b7] hover:text-[#f7717d] focus:outline-none"
+            aria-label={isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
           >
             <svg
               className="w-6 h-6"
