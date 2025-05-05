@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Modal from './Modal'
 import { Concert } from '../types/concert'
-import { searchArtist } from '../services/spotifyService'
+import { searchArtist, type SpotifyArtist } from '../services/spotifyService'
 import { formatDate, parseDate } from '../utils/dateUtils'
 
 interface ConcertModalProps {
@@ -15,6 +15,7 @@ interface ArtistInfo {
   popularity: number
   spotifyUrl: string
   id: string
+  imageUrl: string
 }
 
 const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert }) => {
@@ -22,7 +23,7 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    if (!isOpen || !concert) return // Asegúrate de que `concert` no sea null antes de continuar
+    if (!isOpen || !concert) return
 
     const fetchArtistInfo = async () => {
       setLoading(true)
@@ -33,7 +34,8 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
             genres: info.genres,
             popularity: info.popularity,
             spotifyUrl: info.external_urls.spotify,
-            id: info.id
+            id: info.id,
+            imageUrl: info.images[0]?.url || ''
           })
         }
       } catch (error) {
@@ -46,7 +48,7 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
     fetchArtistInfo()
   }, [isOpen, concert])
 
-  if (!concert) return null // Evita renderizar el modal si `concert` es null
+  if (!concert) return null
 
   return (
     <Modal 
@@ -73,9 +75,9 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
             <div className="mb-4">
               <h4 className="font-semibold mb-2">Sobre el Concierto</h4>
               <p className="text-gray-700">{concert.description}</p>
-              {concert.imageUrl && (
+              {artistInfo.imageUrl && (
                 <img 
-                  src={concert.imageUrl} 
+                  src={artistInfo.imageUrl} 
                   alt={`${concert.artist} concert`}
                   className="mt-4 rounded-lg w-full max-h-48 object-cover"
                 />

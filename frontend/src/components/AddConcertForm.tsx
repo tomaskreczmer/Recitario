@@ -9,7 +9,6 @@ interface AddConcertFormProps {
   initialValues?: {
     artist: string
     description: string
-    imageUrl: string
   }
 }
 
@@ -18,8 +17,8 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel, isEdit
     artist: initialValues?.artist || '',
     date: initialDate,
     description: initialValues?.description || '',
-    imageUrl: initialValues?.imageUrl || ''
   })
+  const [showArtistError, setShowArtistError] = useState(false)
 
   useEffect(() => {
     if (initialValues) {
@@ -27,14 +26,25 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel, isEdit
         artist: initialValues.artist,
         date: initialDate,
         description: initialValues.description,
-        imageUrl: initialValues.imageUrl
       })
     }
   }, [initialValues, initialDate])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (!newConcert.artist.trim()) {
+      setShowArtistError(true)
+      return
+    }
+    setShowArtistError(false)
     onSubmit(newConcert)
+  }
+
+  const handleArtistChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setNewConcert({ ...newConcert, artist: e.target.value })
+    if (showArtistError && e.target.value.trim()) {
+      setShowArtistError(false)
+    }
   }
 
   return (
@@ -46,10 +56,17 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel, isEdit
         <input
           type="text"
           value={newConcert.artist}
-          onChange={(e) => setNewConcert({ ...newConcert, artist: e.target.value })}
-          className="w-full px-3 py-2 border border-[#7f2982] rounded-md bg-white text-[#7f2982]"
+          onChange={handleArtistChange}
+          className={`w-full px-3 py-2 border rounded-md bg-white text-[#7f2982] ${
+            showArtistError ? 'border-red-500' : 'border-[#7f2982]'
+          }`}
           required
         />
+        {showArtistError && (
+          <p className="mt-1 text-sm text-red-500">
+            El campo artista es requerido
+          </p>
+        )}
       </div>
 
       <div>
@@ -62,18 +79,6 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel, isEdit
           onChange={(e) => setNewConcert({ ...newConcert, date: e.target.value })}
           className="w-full px-3 py-2 border border-[#7f2982] rounded-md bg-white text-[#7f2982]"
           readOnly={!isEditing}
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-[#7f2982] mb-1">
-          URL de la imagen
-        </label>
-        <input
-          type="text"
-          value={newConcert.imageUrl}
-          onChange={(e) => setNewConcert({ ...newConcert, imageUrl: e.target.value })}
-          className="w-full px-3 py-2 border border-[#7f2982] rounded-md bg-white text-[#7f2982]"
         />
       </div>
 
@@ -100,7 +105,6 @@ export default function AddConcertForm({ initialDate, onSubmit, onCancel, isEdit
         <button
           type="submit"
           className="px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-r from-[#f7b2b7] to-[#f7717d] text-[#7f2982] font-medium"
-          disabled={!newConcert.artist}
         >
           {initialValues ? 'Guardar Cambios' : 'Agregar'}
         </button>
