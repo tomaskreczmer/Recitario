@@ -3,5 +3,5 @@ export type Concert = {
   artist: string;
   date: string;
   description?: string;
-  imageUrl?: string;
+  imageUrl?: string | null;
 }

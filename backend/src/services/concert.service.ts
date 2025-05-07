@@ -11,7 +11,7 @@ export const addConcert = (newConcert: Omit<Concert, 'id'>): Concert => {
     artist: newConcert.artist,
     date: newConcert.date,
     description: newConcert.description || '',
-    imageUrl: newConcert.imageUrl || ''
+    imageUrl: newConcert.imageUrl || null
   }
   concerts.push(concert)
   return concert
@@ -27,6 +27,14 @@ export const deleteConcert = (id: string): boolean => {
 export const updateConcert = (id: string, updatedConcert: Partial<Concert>): Concert | null => {
   const index = concerts.findIndex(c => c.id === id)
   if (index === -1) return null
-  concerts[index] = { ...concerts[index], ...updatedConcert }
+  
+  // Preserve existing imageUrl if not provided in update
+  const imageUrl = updatedConcert.imageUrl !== undefined ? updatedConcert.imageUrl : concerts[index].imageUrl
+  
+  concerts[index] = { 
+    ...concerts[index], 
+    ...updatedConcert,
+    imageUrl 
+  }
   return concerts[index]
 }

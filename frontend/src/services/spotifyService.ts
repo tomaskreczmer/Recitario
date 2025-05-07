@@ -1,38 +1,4 @@
-const SPOTIFY_API_URL = 'https://api.spotify.com/v1'
-
-interface SpotifyToken {
-  access_token: string
-  token_type: string
-  expires_in: number
-}
-
-let spotifyToken: SpotifyToken | null = null
-
-const getSpotifyToken = async (): Promise<string> => {
-  if (spotifyToken && Date.now() < spotifyToken.expires_in * 1000) {
-    return spotifyToken.access_token
-  }
-
-  const clientId = import.meta.env.VITE_SPOTIFY_CLIENT_ID
-  const clientSecret = import.meta.env.VITE_SPOTIFY_CLIENT_SECRET
-
-  const response = await fetch('https://accounts.spotify.com/api/token', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      Authorization: `Basic ${btoa(`${clientId}:${clientSecret}`)}`,
-    },
-    body: 'grant_type=client_credentials',
-  })
-
-  if (!response.ok) {
-    throw new Error('Failed to get Spotify token')
-  }
-
-  spotifyToken = await response.json()
-  if (!spotifyToken) throw new Error('Failed to get Spotify token')
-  return spotifyToken.access_token
-}
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000'
 
 export interface SpotifyArtist {
   id: string
@@ -45,22 +11,16 @@ export interface SpotifyArtist {
 
 export const searchArtist = async (artistName: string): Promise<SpotifyArtist | null> => {
   try {
-    const token = await getSpotifyToken()
-    const response = await fetch(
-      `${SPOTIFY_API_URL}/search?q=${encodeURIComponent(artistName)}&type=artist&limit=1`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    )
-
+    const response = await fetch(`${API_URL}/spotify/artist/${encodeURIComponent(artistName)}`)
+    
     if (!response.ok) {
+      if (response.status === 404) {
+        return null
+      }
       throw new Error('Failed to search artist')
     }
 
-    const data = await response.json()
-    return data.artists.items[0] || null
+    return response.json()
   } catch (error) {
     console.error('Error searching artist:', error)
     return null

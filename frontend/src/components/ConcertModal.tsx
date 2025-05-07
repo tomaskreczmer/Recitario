@@ -15,7 +15,6 @@ interface ArtistInfo {
   popularity: number
   spotifyUrl: string
   id: string
-  imageUrl: string
 }
 
 const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert }) => {
@@ -34,8 +33,7 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
             genres: info.genres,
             popularity: info.popularity,
             spotifyUrl: info.external_urls.spotify,
-            id: info.id,
-            imageUrl: info.images[0]?.url || ''
+            id: info.id
           })
         }
       } catch (error) {
@@ -70,31 +68,33 @@ const ConcertModal: React.FC<ConcertModalProps> = ({ isOpen, onClose, concert })
             </svg>
             <span className="sr-only">Loading...</span>
           </div>
-        ) : artistInfo ? (
+        ) : (
           <div className="mt-4">
             <div className="mb-4">
               <h4 className="font-semibold mb-2">Sobre el Concierto</h4>
               <p className="text-gray-700">{concert.description}</p>
-              {artistInfo.imageUrl && (
+              {concert.imageUrl && (
                 <img 
-                  src={artistInfo.imageUrl} 
+                  src={concert.imageUrl} 
                   alt={`${concert.artist} concert`}
                   className="mt-4 rounded-lg w-full max-h-48 object-cover"
                 />
               )}
             </div>
-            <div className="mt-4">
-              <iframe 
-                src={`https://open.spotify.com/embed/artist/${artistInfo.id}`}
-                width="100%" 
-                height="380" 
-                frameBorder="0" 
-                allow="encrypted-media"
-                className="rounded-lg"
-              />
-            </div>
+            {artistInfo && (
+              <div className="mt-4">
+                <iframe 
+                  src={`https://open.spotify.com/embed/artist/${artistInfo.id}`}
+                  width="100%" 
+                  height="380" 
+                  frameBorder="0" 
+                  allow="encrypted-media"
+                  className="rounded-lg"
+                />
+              </div>
+            )}
           </div>
-        ) : null}
+        )}
       </div>
     </Modal>
   )
