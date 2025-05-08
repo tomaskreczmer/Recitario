@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Calendario de recitales - Encuentra los próximos conciertos en tu ciudad" />
     <title>RECITARIO - Calendario de Recitales</title>
-    <!-- AddEvent script -->
+    <!-- AddEvent script optimizado -->
     <script type="text/javascript" src="https://cdn.addevent.com/libs/atc/1.6.1/atc.min.js" async defer></script>
     <script>
       window.addeventasync = function() {
@@ -17,7 +17,13 @@
           outlook: { show: true, text: "Outlook" },
           google: { show: true, text: "Google Calendar" },
           yahoo: { show: true, text: "Yahoo Calendar" },
-          ical: { show: true, text: "iCal Calendar" }
+          ical: { show: true, text: "iCal Calendar" },
+          // Configuraciones adicionales para mejorar rendimiento
+          cookie: false, // Deshabilitar cookies
+          analytics: false, // Deshabilitar analytics
+          callback: function() {
+            console.log('AddEvent cargado correctamente');
+          }
         });
       };
     </script>
