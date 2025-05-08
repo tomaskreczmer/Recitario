@@ -44,6 +44,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
                     {title}
                   </Dialog.Title>
                   <button
+                    type="button"
                     onClick={onClose}
                     className="text-[#7f2982] hover:text-[#de639a] focus:outline-none transition-colors"
                   >
