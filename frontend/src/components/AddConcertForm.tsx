@@ -9,6 +9,7 @@ interface AddConcertFormProps {
   initialValues?: {
     artist: string
     description: string
+    imageUrl?: string
   }
 }
 

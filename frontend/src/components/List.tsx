@@ -13,7 +13,6 @@ interface ListProps {
 
 export default function List({ concerts: initialConcerts }: ListProps) {
   const NUMBER_CARDS = 6 
-  const [showCalendar, setShowCalendar] = useState(false)
   const [showAllConcerts, setShowAllConcerts] = useState(false)
   const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
@@ -86,22 +85,18 @@ export default function List({ concerts: initialConcerts }: ListProps) {
       <NavMenu
         onShowAll={() => {
           setShowAllConcerts(true)
-          setShowCalendar(false)
           setCurrentSection('all')
         }}
         onShowCalendar={() => {
-          setShowCalendar(true)
           setShowAllConcerts(false)
           setCurrentSection('calendar')
         }}
         onShowUpcoming={() => {
           setShowAllConcerts(false)
-          setShowCalendar(false)
           setCurrentSection('upcoming')
         }}
         onShowAbout={() => {
           setShowAllConcerts(false)
-          setShowCalendar(false)
           setCurrentSection('about')
         }}
         currentSection={currentSection}

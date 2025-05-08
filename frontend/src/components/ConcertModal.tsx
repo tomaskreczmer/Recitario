@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Modal from './Modal'
 import { Concert } from '../types/concert'
-import { searchArtist, type SpotifyArtist } from '../services/spotifyService'
+import { searchArtist } from '../services/spotifyService'
 import { formatDate, parseDate } from '../utils/dateUtils'
 
 interface ConcertModalProps {

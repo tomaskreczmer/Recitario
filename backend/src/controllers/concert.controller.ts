@@ -5,19 +5,8 @@ import { getArtistImage } from '../services/spotifyService'
 export const getConcerts = async (req: Request, res: Response) => {
   try {
     const concerts = getAllConcerts()
-    
-    // Fetch images for concerts that don't have one
-    const concertsWithImages = await Promise.all(
-      concerts.map(async (concert) => {
-        if (!concert.imageUrl) {
-          const imageUrl = await getArtistImage(concert.artist)
-          return { ...concert, imageUrl }
-        }
-        return concert
-      })
-    )
-    
-    res.json(concertsWithImages)
+   
+    res.json(concerts)
   } catch (error) {
     console.error('Error fetching concerts:', error)
     res.status(500).json({ error: 'Error al obtener los conciertos' })
@@ -26,10 +15,8 @@ export const getConcerts = async (req: Request, res: Response) => {
 
 export const createConcert = async (req: Request, res: Response) => {
   try {
-    // Fetch the artist image from Spotify
     const imageUrl = await getArtistImage(req.body.artist)
     
-    // Create the concert with the Spotify image
     const newConcert = addConcert({
       ...req.body,
       imageUrl: imageUrl || null

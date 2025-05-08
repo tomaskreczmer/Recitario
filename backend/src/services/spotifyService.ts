@@ -84,17 +84,3 @@ export const getArtistImage = async (artistName: string): Promise<string | null>
   }
 }
 
-export const getArtistImages = async (artistNames: string[]): Promise<Map<string, string | null>> => {
-  try {
-    const imagePromises = artistNames.map(async (name) => {
-      const imageUrl = await getArtistImage(name)
-      return [name, imageUrl] as [string, string | null]
-    })
-
-    const results = await Promise.all(imagePromises)
-    return new Map(results)
-  } catch (error) {
-    console.error('Error getting artist images:', error)
-    return new Map()
-  }
-} 

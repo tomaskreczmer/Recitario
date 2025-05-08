@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 
 interface HeaderProps {
@@ -10,7 +9,7 @@ interface HeaderProps {
 }
 
 export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onShowAbout, currentSection }: HeaderProps) {
-  const navigate = useNavigate()
+  
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const handleTitleClick = () => {
