@@ -1,13 +1,23 @@
 import request from 'supertest'
-
 import app from './app'
 
-import books from './booksData'
+describe('Concert API', () => {
+  it('Should return concerts list', async () => {
+    const response = await request(app).get('/concerts')
+    expect(response.status).toBe(200)
+    expect(response.body).toHaveProperty('message')
+  })
 
-describe('App Search', () => {
-  it('Should return books', async () => {
-    const response = await request(app).get('/books')
-    expect(response.body).toEqual(books)
-    expect(response.body.length).toBe(books.length)
+  it('Should handle concert creation', async () => {
+    const newConcert = {
+      artist: 'Test Artist',
+      date: '2024-03-20',
+      description: 'Test Description',
+      imageUrl: 'https://example.com/image.jpg'
+    }
+    const response = await request(app).post('/concerts').send(newConcert)
+    expect(response.status).toBe(200)
+    expect(response.body).toHaveProperty('message')
+    expect(response.body).toHaveProperty('data')
   })
 })
