@@ -3,8 +3,8 @@ import cors from 'cors'
 import path from 'path'
 
 // Corrige la ruta de importación
-import concertRouter from './src/routes/concert.routes'
-import spotifyRouter from './src/routes/spotify'
+import concertRouter from './routes/concert.routes'
+import spotifyRouter from './routes/spotify'
 
 const app = express()
 
