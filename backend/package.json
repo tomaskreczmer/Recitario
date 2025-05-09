@@ -7,7 +7,7 @@
     "dev": "nodemon --watch src --exec ts-node server.ts",
     "test": "jest --watchAll",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "PORT=$PORT node dist/server.js"
   },
   "keywords": [],
   "author": "",
