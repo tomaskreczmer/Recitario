@@ -41,7 +41,7 @@ export default function ConcertList({ concerts, onConcertClick, onDeleteConcert,
 
     try {
       const updatedConcert = await editConcert(concertToEdit.id, editedConcert)
-      onEditConcert(updatedConcert) // Delegamos el manejo del toast al componente principal
+      onEditConcert(updatedConcert) 
       setConcertToEdit(null)
     } catch (error) {
       console.error('Error editing concert:', error)

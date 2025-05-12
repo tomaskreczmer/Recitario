@@ -17,7 +17,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
   const [concertsList, setConcertsList] = useState<Concert[]>(initialConcerts)
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [toast, setToast] = useState<{ message: string; type: 'delete' | 'edit' } | null>(null)
+  const [toast, setToast] = useState<{ message: string } | null>(null)
   const [currentSection, setCurrentSection] = useState<'upcoming' | 'all' | 'calendar' | 'about'>('upcoming')
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
     try {
       const addedConcert = await addConcert(newConcert)
       setConcertsList([...concertsList, addedConcert])
-      setToast({ message: 'Concierto agregado exitosamente', type: 'edit' })
+      setToast({ message: 'Concierto agregado exitosamente' })
     } catch (error) {
       console.error('Error adding concert:', error)
     }
@@ -48,7 +48,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
       setConcertsList(concertsList.map(concert =>
         concert.id === id ? editedConcert : concert
       ))
-      setToast({ message: `Concierto "${editedConcert.artist}" modificado exitosamente`, type: 'edit' })
+      setToast({ message: `Concierto "${editedConcert.artist}" modificado exitosamente` })
     } catch (error) {
       console.error('Error editing concert:', error)
     }
@@ -56,7 +56,7 @@ export default function List({ concerts: initialConcerts }: ListProps) {
 
   const handleDeleteConcert = (id: string) => {
     setConcertsList(concertsList.filter(concert => concert.id !== id))
-    setToast({ message: 'Concierto eliminado exitosamente', type: 'delete' })
+    setToast({ message: 'Concierto eliminado exitosamente' })
   }
 
   const handleConcertClick = (concert: Concert) => {
@@ -76,7 +76,6 @@ export default function List({ concerts: initialConcerts }: ListProps) {
       {toast && (
         <Toast
           message={toast.message}
-          type={toast.type}
           onClose={() => setToast(null)}
           show={!!toast}
         />

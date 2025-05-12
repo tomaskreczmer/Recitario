@@ -28,7 +28,6 @@ export const updateConcert = (id: string, updatedConcert: Partial<Concert>): Con
   const index = concerts.findIndex(c => c.id === id)
   if (index === -1) return null
   
-  // Preserve existing imageUrl if not provided in update
   const imageUrl = updatedConcert.imageUrl !== undefined ? updatedConcert.imageUrl : concerts[index].imageUrl
   
   concerts[index] = { 

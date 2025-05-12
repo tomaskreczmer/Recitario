@@ -39,7 +39,6 @@ export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onSh
             </h1>
           </div>
 
-          {/* Mobile menu button */}
           <button
             onClick={toggleMenu}
             className="md:hidden text-[#f7b2b7] hover:text-[#f7717d] focus:outline-none"
@@ -62,7 +61,6 @@ export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onSh
             </svg>
           </button>
 
-          {/* Desktop navigation */}
           <nav className="hidden md:flex space-x-4">
             <button
               onClick={onShowUpcoming}
@@ -107,7 +105,6 @@ export default function Header({ onShowAll, onShowCalendar, onShowUpcoming, onSh
           </nav>
         </div>
 
-        {/* Mobile navigation */}
         <div
           className={`md:hidden transition-all duration-300 ease-in-out ${
             isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'

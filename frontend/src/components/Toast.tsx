@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 
 interface ToastProps {
   message: string
-  type: 'delete' | 'edit'
   onClose: () => void
   show: boolean
 }

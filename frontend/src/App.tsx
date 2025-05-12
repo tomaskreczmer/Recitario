@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import List from './components/List'
 import CountrySelection from './components/CountrySelection'
 import type { Concert } from './types/concert'
+import { getAllConcerts } from './services/concertService'
 
 function App() {
   const [concerts, setConcerts] = useState<Concert[]>([])
@@ -12,15 +13,7 @@ function App() {
   useEffect(() => {
     const fetchConcerts = async () => {
       try {
-        const response = await fetch('/concerts')
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`)
-        }
-        const contentType = response.headers.get('content-type')
-        if (!contentType || !contentType.includes('application/json')) {
-          throw new Error('La respuesta no es JSON')
-        }
-        const data = await response.json()
+        const data = await getAllConcerts()
         setConcerts(data)
       } catch (err) {
         console.error('Error fetching concerts:', err)

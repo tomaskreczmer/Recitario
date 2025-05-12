@@ -40,8 +40,7 @@ export const editConcert = async (req: Request, res: Response) => {
   try {
     const { id } = req.params
     
-    // Fetch the artist image from Spotify if the artist name changed
-    const imageUrl = req.body.artist ? await getArtistImage(req.body.artist) : undefined
+   const imageUrl = req.body.artist ? await getArtistImage(req.body.artist) : undefined
     
     const updatedConcert = updateConcert(id, {
       ...req.body,
