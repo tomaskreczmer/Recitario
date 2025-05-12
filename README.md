@@ -70,7 +70,8 @@ Cada comisión puede proponer otras ideas siempre que cumplan con la estructura 
 - La fecha de entrega del proyecto es el día Jueves 15 de Mayo a las 23:59 hs.
 - Se debe subir al branch main todos los cambios realizados para el desarrollo del proyecto.
 - Se recomienda trabajar en uno o mas branchs de main y mezclar los cambios de manera gradual o todos juntos al final. 
-- Este archivo debe incluir un link al deploy funcional de Render [https://react-express-giacomodonato-kreczmer.onrender.com]().
+- Este archivo debe incluir un link al deploy funcional de Render: https://react-express-giacomodonato-kreczmer.onrender.com/
+  
 - Además, se puede incluir cualquier nota que sea requerida al final de este archivo.
 - El no cumplimiento de alguno de los puntos anteriores invalida la entrega por completo del proyecto.
 
